@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Premium">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <title>Premium — Watch Everything. Without Ads.</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+    <a class="brand" href="#" data-page="Home"><span class="brand-mark">P</span><span>Premium</span></a>
+    <form id="searchForm" class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Search videos, channels..." autocomplete="off">
+      <button class="search-btn" type="submit" aria-label="Search">⌕</button>
+    </form>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      <button class="icon-btn" id="profileBtn" title="Profile" aria-label="Profile">●</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <button class="nav-item active" data-page="Home">⌂ <span>Home</span></button>
+      <button class="nav-item" data-page="Shorts">▣ <span>Shorts</span></button>
+      <button class="nav-item" data-page="Trending">↗ <span>Trending</span></button>
+      <button class="nav-item" data-page="Music">♫ <span>Music</span></button>
+      <button class="nav-item" data-page="Gaming">🎮 <span>Gaming</span></button>
+      <div class="nav-divider"></div>
+      <button class="nav-item" data-page="Subscriptions">▤ <span>Subscriptions</span></button>
+      <button class="nav-item" data-page="History">◷ <span>History</span></button>
+      <button class="nav-item" data-page="Playlists">▧ <span>Playlists</span></button>
+      <button class="nav-item" data-page="Your Videos">▹ <span>Your Videos</span></button>
+      <button class="nav-item" data-page="Watch Later">◴ <span>Watch Later</span></button>
+      <button class="nav-item" data-page="Liked Videos">♡ <span>Liked Videos</span></button>
+      <div class="nav-divider"></div>
+      <button class="nav-item" data-page="Settings">⚙ <span>Settings</span></button>
+    </nav>
+    <p class="sidebar-note">Premium does not add advertisements. Third-party players may still show provider-controlled ads.</p>
+    <p class="sidebar-foot">© Premium</p>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="chips" id="chips">
+      <button class="chip selected" data-query="popular videos">All</button>
+      <button class="chip" data-query="music videos">Music</button>
+      <button class="chip" data-query="gaming videos">Gaming</button>
+      <button class="chip" data-query="technology videos">Technology</button>
+      <button class="chip" data-query="news videos">News</button>
+      <button class="chip" data-query="sports videos">Sports</button>
+      <button class="chip" data-query="education videos">Education</button>
+      <button class="chip" data-query="comedy videos">Comedy</button>
+    </section>
+    <div class="page-heading">
+      <div><h1 id="pageTitle">Recommended for you</h1><p id="pageSubtitle">Discover videos from across YouTube.</p></div>
+      <button class="subtle-btn" id="refreshBtn">↻ Refresh</button>
+    </div>
+    <div id="notice" class="notice hidden"></div>
+    <div id="videoGrid" class="video-grid"></div>
+    <div id="emptyState" class="empty hidden">Nothing here yet. Search for a video to get started.</div>
+  </main>
+
+  <div class="player-overlay hidden" id="playerOverlay" role="dialog" aria-modal="true" aria-label="Video player">
+    <div class="player-panel">
+      <div class="player-top"><div><strong id="playerTitle">Now playing</strong><p id="playerChannel"></p></div><button class="icon-btn" id="closePlayer" aria-label="Close player">✕</button></div>
+      <div class="player-frame"><iframe id="playerFrame" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="player-actions">
+        <button class="action-btn" id="likeBtn">♡ Like</button>
+        <button class="action-btn" id="laterBtn">◷ Watch later</button>
+        <button class="action-btn" id="shareBtn">↗ Share</button>
+        <button class="action-btn" id="copyBtn">⧉ Copy link</button>
+      </div>
+      <p class="provider-note">Playback is provided by YouTube. YouTube may apply its own ads, restrictions, captions and playback controls.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+  <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));</script>
+</body>
+</html>
